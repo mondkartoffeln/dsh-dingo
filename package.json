@@ -1,129 +1,129 @@
 {
-  "name": "dsh-dingo",
-  "version": "2.4.0",
-  "description": "DSH 声音提醒 + 对话直达插件：多对话并行时，哪个对话有回复就出声提醒，点右上角卡片直达对应对话；切到别的应用时还有系统级通知（macOS 通知中心 / Windows toast），点击直达。当前对话当/当当（crisp 档），其他对话叮/叮叮（soft 档）。",
-  "homepage": "https://github.com/february2015/dsh-dingo",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/february2015/dsh-dingo.git"
-  },
-  "bugs": {
-    "url": "https://github.com/february2015/dsh-dingo/issues"
-  },
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "deepseek-harness",
-    "notification",
-    "alert",
-    "tone",
-    "reminder",
-    "interjection",
-    "session"
-  ],
-  "license": "MIT",
-  "type": "module",
-  "main": "lib/index.js",
-  "types": "lib/types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./lib/types/index.d.ts",
-      "default": "./lib/index.js"
-    },
-    "./client": {
-      "types": "./lib/types/client/index.d.ts",
-      "default": "./lib/client.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib",
-    "scripts",
-    "cordis.patch.yml",
-    "README.md",
-    "README.zh.md",
-    "LICENSE"
-  ],
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "build": "node -e \"fs.rmSync('lib',{recursive:true,force:true})\" && tsc -p tsconfig.json && tsdown",
-    "build:client": "tsdown",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
-    "verify": "npm run typecheck && npm run test && npm run build",
-    "prepare": "npm run build",
-    "prepack": "npm run build",
-    "prepublishOnly": "npm run verify"
-  },
-  "dsh": {
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-locale"
-      ],
-      "platform": "web"
-    },
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
-  },
-  "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.1-rc.1 <4.1.0",
-    "@deepseek-ai/dsh-commands": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/dsh-session": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/dsh-settings": ">=0.1.0-rc.6 <0.2.0",
-    "@deepseek-ai/schemastery": ">=3.18.1-rc.1 <3.19.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
-  },
-  "peerDependenciesMeta": {
-    "@deepseek-ai/cordis": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-commands": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-session": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-settings": {
-      "optional": true
-    },
-    "@deepseek-ai/schemastery": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
-      "optional": true
-    }
-  },
-  "devDependencies": {
-    "@deepseek-ai/cordis": "4.0.1",
-    "@deepseek-ai/dsh-client-connection": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-locale": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-runtime": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-ui-conversation": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-ui-layout": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-ui-sidebar": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-commands": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-session": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-settings": "0.1.0-rc.6",
-    "@deepseek-ai/schemastery": "3.18.1",
-    "@types/node": "^24.0.0",
-    "@types/react": "~18.3.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "tsdown": "^0.22.14",
-    "typescript": "^5.9.0",
-    "vitest": "^4.1.10"
-  }
+    "name":  "dsh-dingo",
+    "version":  "2.4.0",
+    "description":  "DSH 声音提醒 + 对话直达插件：多对话并行时，哪个对话有回复就出声提醒，点右上角卡片直达对应对话；切到别的应用时还有系统级通知（macOS 通知中心 / Windows toast），点击直达。当前对话当/当当（crisp 档），其他对话叮/叮叮（soft 档）。",
+    "homepage":  "https://github.com/february2015/dsh-dingo",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/february2015/dsh-dingo.git"
+                   },
+    "bugs":  {
+                 "url":  "https://github.com/february2015/dsh-dingo/issues"
+             },
+    "keywords":  [
+                     "dsh",
+                     "dsh-plugin",
+                     "deepseek-harness",
+                     "notification",
+                     "alert",
+                     "tone",
+                     "reminder",
+                     "interjection",
+                     "session"
+                 ],
+    "license":  "MIT",
+    "type":  "module",
+    "main":  "lib/index.js",
+    "types":  "lib/types/index.d.ts",
+    "exports":  {
+                    ".":  {
+                              "types":  "./lib/types/index.d.ts",
+                              "default":  "./lib/index.js"
+                          },
+                    "./client":  {
+                                     "types":  "./lib/types/client/index.d.ts",
+                                     "default":  "./lib/client.js"
+                                 },
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "lib",
+                  "scripts",
+                  "cordis.patch.yml",
+                  "README.md",
+                  "README.zh.md",
+                  "LICENSE"
+              ],
+    "engines":  {
+                    "node":  "\u003e=20"
+                },
+    "scripts":  {
+                    "build":  "node -e \"fs.rmSync(\u0027lib\u0027,{recursive:true,force:true})\" \u0026\u0026 tsc -p tsconfig.json \u0026\u0026 tsdown",
+                    "build:client":  "tsdown",
+                    "typecheck":  "tsc -p tsconfig.json --noEmit",
+                    "test":  "vitest run",
+                    "verify":  "npm run typecheck \u0026\u0026 npm run test \u0026\u0026 npm run build",
+                    "prepare":  "npm run build",
+                    "prepack":  "npm run build",
+                    "prepublishOnly":  "npm run verify"
+                },
+    "dsh":  {
+                "client":  {
+                               "inject":  [
+                                              "@deepseek-ai/dsh-client-connection",
+                                              "@deepseek-ai/dsh-client-ui-conversation",
+                                              "@deepseek-ai/dsh-client-ui-layout",
+                                              "@deepseek-ai/dsh-client-ui-slots",
+                                              "@deepseek-ai/dsh-client-runtime",
+                                              "@deepseek-ai/dsh-client-locale"
+                                          ],
+                               "platform":  "web"
+                           },
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           }
+            },
+    "peerDependencies":  {
+                             "@deepseek-ai/cordis":  "\u003e=4.0.1-rc.1 \u003c4.1.0",
+                             "@deepseek-ai/dsh-commands":  "\u003e=0.1.0-rc.6 \u003c0.3.0",
+                             "@deepseek-ai/dsh-session":  "\u003e=0.1.0-rc.6 \u003c0.3.0",
+                             "@deepseek-ai/dsh-settings":  "\u003e=0.1.0-rc.6 \u003c0.3.0",
+                             "@deepseek-ai/schemastery":  "\u003e=3.18.1-rc.1 \u003c3.19.0",
+                             "react":  "^18.2.0",
+                             "react-dom":  "^18.2.0"
+                         },
+    "peerDependenciesMeta":  {
+                                 "@deepseek-ai/cordis":  {
+                                                             "optional":  true
+                                                         },
+                                 "@deepseek-ai/dsh-commands":  {
+                                                                   "optional":  true
+                                                               },
+                                 "@deepseek-ai/dsh-session":  {
+                                                                  "optional":  true
+                                                              },
+                                 "@deepseek-ai/dsh-settings":  {
+                                                                   "optional":  true
+                                                               },
+                                 "@deepseek-ai/schemastery":  {
+                                                                  "optional":  true
+                                                              },
+                                 "react":  {
+                                               "optional":  true
+                                           },
+                                 "react-dom":  {
+                                                   "optional":  true
+                                               }
+                             },
+    "devDependencies":  {
+                            "@deepseek-ai/cordis":  "4.0.1",
+                            "@deepseek-ai/dsh-client-connection":  "0.1.0-rc.6",
+                            "@deepseek-ai/dsh-client-locale":  "^0.1.0-rc.6",
+                            "@deepseek-ai/dsh-client-runtime":  "0.1.0-rc.6",
+                            "@deepseek-ai/dsh-client-ui-conversation":  "^0.1.0-rc.6",
+                            "@deepseek-ai/dsh-client-ui-layout":  "^0.1.0-rc.6",
+                            "@deepseek-ai/dsh-client-ui-sidebar":  "^0.1.0-rc.6",
+                            "@deepseek-ai/dsh-client-ui-slots":  "^0.1.0-rc.6",
+                            "@deepseek-ai/dsh-commands":  "0.1.0-rc.6",
+                            "@deepseek-ai/dsh-session":  "0.1.0-rc.6",
+                            "@deepseek-ai/dsh-settings":  "0.1.0-rc.6",
+                            "@deepseek-ai/schemastery":  "3.18.1",
+                            "@types/node":  "^24.0.0",
+                            "@types/react":  "~18.3.1",
+                            "react":  "^18.2.0",
+                            "react-dom":  "^18.2.0",
+                            "tsdown":  "^0.22.14",
+                            "typescript":  "^5.9.0",
+                            "vitest":  "^4.1.10"
+                        }
 }
