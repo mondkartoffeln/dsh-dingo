@@ -608,13 +608,26 @@ export function SessionCardRailCompact({ rpc, openSession: openTarget, useSessio
   const priorityCount = priority === 'draft' ? otherDraftCount : needsTotal
 
   const priorityColor = priority === 'error' ? '#ef4444' : priority === 'question' ? '#f59e0b' : priority === 'draft' ? '#a855f7' : priority === 'answered' ? '#22c55e' : undefined
-  const pulse = priority ? 'lv-fb-pulse 1s ease-in-out infinite' : undefined
+  /**
+   * 注意力动画（呼吸 / 辉光 / 圆点闪烁）只播 `ATTENTION_CYCLES` 次就**自动停**。
+   * 用户反馈：无限呼吸让人焦虑，每次都得手动点掉才停。
+   * 停下后仍保留**静态**的优先级颜色 + 光晕 + 彩色圆点——信息还在，只是不再动。
+   * 一拍 1.8s（异常档更快 1.2s），3 次 ≈ 5.4s / 3.6s；三个动画同一节拍，同时收尾。
+   */
+  const ATTENTION_CYCLES = 3
+  const beat = priority === 'error' ? 1.2 : 1.8
+  const pulse = priority ? `lv-fb-pulse ${beat}s ease-in-out ${ATTENTION_CYCLES}` : undefined
   // 呼吸动画与辉光脉动叠加：异常档更快更猛，其余优先级普通档。
   const breathing = priority === 'error'
-    ? 'lv-fb-breathe-fast 1.2s ease-in-out infinite, lv-fb-border-pulse 0.8s ease-in-out infinite'
+    ? `lv-fb-breathe-fast ${beat}s ease-in-out ${ATTENTION_CYCLES}, lv-fb-border-pulse ${beat}s ease-in-out ${ATTENTION_CYCLES}`
     : priority
-      ? 'lv-fb-breathe 1.8s ease-in-out infinite, lv-fb-border-pulse 1s ease-in-out infinite'
+      ? `lv-fb-breathe ${beat}s ease-in-out ${ATTENTION_CYCLES}, lv-fb-border-pulse ${beat}s ease-in-out ${ATTENTION_CYCLES}`
       : undefined
+  /**
+   * 只有「新一轮待关注信号」才让动画重放：把计数签名当 key，变了按钮就重挂载，
+   * CSS 动画于是从头再播 3 次。否则 3 次播完就一直静着——哪怕又来了新消息。
+   */
+  const attentionKey = `${errors}-${questions}-${answers}-${otherDraftCount}`
 
   const summaryStyle: React.CSSProperties = {
     // 展开态为独立全宽条（summaryBar）；折叠 rail 时缩回紧凑小胶囊（summaryRail）。
@@ -646,6 +659,7 @@ export function SessionCardRailCompact({ rpc, openSession: openTarget, useSessio
       onMouseLeave={schedulePanelClose}
     >
       <button
+        key={attentionKey}
         type="button"
         style={summaryStyle}
         title="查看全部会话卡片"
