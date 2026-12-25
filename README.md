@@ -40,7 +40,7 @@
 
 - At the bottom of the left sidebar you will see a **full-width status bar** (the summary pill) on **its own row**, above the footer action buttons (Cordis panel etc., which wrap to the next line) and above the Settings (gear) button:
   - red error dot + count / orange question dot + count / running spinner + count / intermediate / waiting / normal counts (icon sits tight against its number, units spaced apart);
-  - when something needs attention the whole bar breathes and glows (error pulses fastest);
+  - when something needs attention the whole bar breathes and glows (error pulses fastest) — **it only plays 3 times, then stops by itself** (no clicking required). The static priority colour, glow and dot stay; a new round of attention (priority or count changes) replays the 3 cycles;
   - the right side shows "N active sessions".
   - **Empty state**: with no active sessions (e.g. right after a restart, before any event) the bar stays visible showing a grey dot + `0`; opening it shows "暂无活跃会话" — it never silently disappears.
   - **Visible on load**: no need to wait for new events — running / awaiting-reply / completed-unread / draft / background-work states are derived client-side from the session snapshot and merged with host cards once they arrive.
